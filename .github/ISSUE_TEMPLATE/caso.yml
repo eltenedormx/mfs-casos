@@ -1,5 +1,5 @@
 name: Compartir caso de reparación
-description: Caso confirmado en taller (sin datos del cliente). Se publica cuando el responsable lo aprueba.
+description: Caso confirmado en taller (sin datos del cliente). Se agrega automáticamente; gana prioridad cuando otros talleres lo confirman.
 title: "Caso: "
 labels: ["propuesto"]
 body:

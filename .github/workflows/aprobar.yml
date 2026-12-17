@@ -1,0 +1,25 @@
+name: aprobar-caso
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  agregar:
+    if: github.event.label.name == 'aprobado' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python .github/scripts/agregar.py
+        env:
+          BODY: ${{ github.event.issue.body }}
+          NUM: ${{ github.event.issue.number }}
+          URL: ${{ github.event.issue.html_url }}
+      - run: |
+          git config user.name "mfs-casos"
+          git config user.email "noreply@github.com"
+          git commit -am "Caso aprobado #${{ github.event.issue.number }}"
+          git push
+      - run: gh issue close ${{ github.event.issue.number }} -c "Aprobado y publicado. Llegará a todas las copias de MacFirmwareStudio al abrir."
+        env: { GH_TOKEN: "${{ github.token }}" }

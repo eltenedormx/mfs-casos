@@ -1,0 +1,28 @@
+name: Compartir caso de reparación
+description: Caso confirmado en taller (sin datos del cliente). Se publica cuando el responsable lo aprueba.
+title: "Caso: "
+labels: ["propuesto"]
+body:
+  - type: input
+    id: patron
+    attributes: { label: "Patrón del panic", description: "Texto exacto que aparece en el panic (p. ej. 0x80000, mic1, OUTBOX3 not ready)" }
+    validations: { required: true }
+  - type: input
+    id: producto
+    attributes: { label: "Identificador del equipo", description: "p. ej. iPhone15,3 o MacBookPro16,1" }
+    validations: { required: true }
+  - type: input
+    id: modelo
+    attributes: { label: "Modelo comercial", description: "p. ej. iPhone 14 Pro Max" }
+  - type: textarea
+    id: causa
+    attributes: { label: "Causa encontrada" }
+    validations: { required: true }
+  - type: textarea
+    id: solucion
+    attributes: { label: "Reparación realizada / dónde buscar" }
+    validations: { required: true }
+  - type: textarea
+    id: verificacion
+    attributes: { label: "Cómo se verificó", description: "Prueba que confirmó la reparación" }
+    validations: { required: true }
